@@ -248,7 +248,7 @@ Install Vagrant:
 sudo apt update
 sudo apt install -y vagrant
 Verify:
-vagrant version
+vagrant --version
 PHASE 2: CREATE DOCKER SWARM VMs
 🔹 STEP 3: Create Project Directory
 mkdir docker-swarm-vms
@@ -350,7 +350,6 @@ sudo docker service create \
 --replicas 3 \
 -p 8080:8080 \
 <dockerhub_username>/my_maven_app:latest
-Do this in docker swarm directory !!!!
 
 🔹 STEP 12: Verify Service
 docker service ls
@@ -383,11 +382,12 @@ What you MUST change for Q2 (ONLY THIS)
 1️. Jenkinsfile
 Add cron trigger:
 
-triggers {
-    cron('* * * * *')
+triggers{
+	cron(‘* * * * *’)
 }
 
-Then Jenkins Setup: 
+Next:
+
 Go to Triggers → Select Build periodically → in the trigger box add - * * * * *
 And Click save 
 
@@ -445,13 +445,12 @@ Build a Java application using Maven and configure a fully automated CI/CD pipel
 What you MUST change for Q4(ONLY THIS)
 
 1️. Jenkinsfile
-
 Add cron trigger:
-triggers {
-    cron('* * * * *')
-}
 
-jenkins setup
+triggers{
+	cron(‘* * * * *’)
+}
+Next:
 
 Go to Triggers → Select Build periodically → in the trigger box add - * * * * *
 And Click save 
@@ -460,6 +459,7 @@ That’s the only code change.
 
 Do NOT click Build Now!!
 The pipeline will run automatically.
+
 
 
 Q5. Flask + Docker Swarm (Manual / On-Demand)
@@ -606,7 +606,7 @@ Install Vagrant:
 sudo apt update
 sudo apt install -y vagrant
 Verify:
-vagrant version
+vagrant --version
 PHASE 2: CREATE DOCKER SWARM VMs
 🔹 STEP 3: Create Project Directory
 mkdir docker-swarm-vms
@@ -706,9 +706,8 @@ PHASE 5: DEPLOY APPLICATION ON DOCKER SWARM
 sudo docker service create \
 --name my_flask_service \
 --replicas 3 \
--p 5000:8080 \
+-p 8080:8080 \
 <dockerhub_username>/my_webapp:latest
-Do this in docker swarm directory !!!!
 
 🔹 STEP 12: Verify Service
 docker service ls
@@ -716,7 +715,7 @@ docker service ps my_flask_service
 
 🔹 STEP 13: Access Application
 From HOST browser:
-http://192.168.56.10:5000
+http://192.168.56.10:8080
 You should see:
 Hello from Flask App!
 
@@ -733,7 +732,6 @@ vagrant halt
 🔹 Destroy VMs (ONLY IF ASKED)
 vagrant destroy -f
 
-
 Q6. Flask + Docker Swarm (Cron-Based / Automated Pipeline)
 
 What you MUST change for Q6(ONLY THIS)
@@ -741,9 +739,11 @@ What you MUST change for Q6(ONLY THIS)
 1️. Jenkinsfile
 Add cron trigger:
 
-trigger{
+triggers{
 	cron(‘* * * * *’)
 }
+
+Next:
 
 Go to Triggers → Select Build periodically → in the trigger box add - * * * * *
 And Click save 
@@ -804,9 +804,11 @@ What you MUST change for Q8(ONLY THIS)
 1️. Jenkinsfile
 Add cron trigger:
 
-trigger{
+triggers{
 	cron(‘* * * * *’)
 }
+
+Next:
 
 Go to Triggers → Select Build periodically → in the trigger box add - * * * * *
 And Click save 
@@ -815,9 +817,6 @@ That’s the only code change.
 
 Do NOT click Build Now!!
 The pipeline will run automatically.
-
-
-
 
 
 Q9. React + Docker Swarm (Manual / On-Demand Pipeline)
@@ -844,7 +843,7 @@ RUN npm run build
 RUN npm install -g serve
 EXPOSE 3000
 CMD ["serve", "-s", "build", "-l", "3000"]
-or
+or 
 FROM node:18
 WORKDIR /app
 COPY . .
@@ -904,6 +903,9 @@ pipeline {
         success {
             echo "React Manual Pipeline Successful"
         }
+	  failure{
+		echo “ React Manual Pipeline Successful”
+	  }
         always {
             cleanWs()
         }
@@ -941,7 +943,7 @@ Install Vagrant:
 sudo apt update
 sudo apt install -y vagrant
 Verify:
-vagrant version
+vagrant --version
 PHASE 2: CREATE DOCKER SWARM VMs
 🔹 STEP 3: Create Project Directory
 mkdir docker-swarm-vms
@@ -1041,9 +1043,8 @@ PHASE 5: DEPLOY APPLICATION ON DOCKER SWARM
 sudo docker service create \
 --name my_react_service \
 --replicas 3 \
--p 3000:8080 \
+-p 3001:3000 \
 <dockerhub_username>/my_react_app:latest
-Do this in docker swarm directory !!!!
 
 🔹 STEP 12: Verify Service
 docker service ls
@@ -1051,10 +1052,9 @@ docker service ps my_react_service
 
 🔹 STEP 13: Access Application
 From HOST browser:
-http://192.168.56.10:5000
+http://192.168.56.10:8080
 You should see:
-React Official Dashboard
-
+React Dashboard
 PHASE 6: CLEANUP (EXAM-READY)
 🔹 Remove Service (Manager)
 docker service rm my_react_service
@@ -1072,6 +1072,7 @@ vagrant destroy -f
 
 
 
+
 Q10. React + Docker Swarm (Cron-Based / Automated Pipeline)
 
 What you MUST change for Q10(ONLY THIS)
@@ -1079,12 +1080,11 @@ What you MUST change for Q10(ONLY THIS)
 1️. Jenkinsfile
 Add cron trigger:
 
-triggers {
-    cron('* * * * *')
+triggers{
+	cron(‘* * * * *’)
 }
 
-Next go to jenkins and do this :
-
+Next:
 Go to Triggers → Select Build periodically → in the trigger box add - * * * * *
 And Click save 
 
@@ -1144,12 +1144,11 @@ What you MUST change for Q8(ONLY THIS)
 1️. Jenkinsfile
 Add cron trigger:
 
-triggers {
-    cron('* * * * *')
+triggers{
+	cron(‘* * * * *’)
 }
 
-Jenkins Setup:
-
+Next:
 Go to Triggers → Select Build periodically → in the trigger box add - * * * * *
 And Click save 
 
